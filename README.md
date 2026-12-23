@@ -4,7 +4,7 @@ Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 
 - **Student:** Noa
 - **Field of study:** Technology Management
-- **Status:** B1 to B4 done (2026-12-23). B5 (submission) is not started.
+- **Status:** B1 to B4 done and quality review (B5) completed on 2026-12-23.
 
 ## Public URLs
 
@@ -12,6 +12,16 @@ Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 |---|---|
 | Website (Cloudflare Pages) | https://l10-safebite.pages.dev |
 | API (Cloudflare Worker) | https://l10-safebite-api.safebite-demo.workers.dev/?dish=1 |
+
+## Overview: three ways of putting something online
+
+| Part | Where it runs | Lifetime | Works with the laptop off |
+|---|---|---|---|
+| Website, `site/index.html` | Cloudflare Pages: static files served from Cloudflare's network | Permanent, until deleted | Yes |
+| API, `worker/worker.js` | Cloudflare Workers: code that runs on each request | Permanent, until deleted | Yes |
+| Demo page, `local/hello.html` | A server on the laptop, reached through a Quick Tunnel | Temporary; closed on 2026-12-23 | No |
+
+Pages and Workers are *hosting*: a copy of the work lives on Cloudflare. A tunnel is only *access*: the file stays on the laptop and Cloudflare forwards requests to it.
 
 ## Website (B1)
 
@@ -46,9 +56,11 @@ Source: [worker/worker.js](worker/worker.js). Every response is JSON with `Acces
 | `?dish=1` | 200 | פסטה פסטו | `true` | כן, יש במנה אגוזים. |
 | `?dish=2` | 200 | פיצה מרגריטה | `false` | לא, אין במנה אגוזים. |
 | `?dish=3` | 200 | עוגת שוקולד ואגוזים | `true` | כן, יש בעוגה אגוזים. |
-| anything else | 404 | | | המנה לא נמצאה. יש לבחור מנה 1, 2 או 3. |
+| any other `dish` value, or none | 404 | | | המנה לא נמצאה. יש לבחור מנה 1, 2 או 3. |
 
 Invalid inputs tested on the public URL: `4`, `0`, `abc`, empty, `01`, `constructor`, `__proto__` and a missing parameter.
+
+The Worker reads only the `dish` parameter. It does not check the HTTP method or the path, so for example a `POST` or `/x?dish=1` gets the same kind of answer. This is acceptable for a read-only public demo; a real API would reject them.
 
 Deployment:
 
@@ -100,7 +112,7 @@ Taken by the student on a physical iPhone from https://l10-safebite.pages.dev. T
 |---|---|
 | <img src="screens/01-iphone-1-home.webp" alt="iPhone: home screen" width="240"> | <img src="screens/01-iphone-5-agent-section.webp" alt="iPhone: agent description" width="240"> |
 
-| Tools: ingredient database | Tools: personal recommendations |
+| Tools: database and allergen detection | Tools: allergen detection and recommendations |
 |---|---|
 | <img src="screens/01-iphone-6-tools-ingredients.webp" alt="iPhone: first two agent tools" width="240"> | <img src="screens/01-iphone-7-tools-recommendations.webp" alt="iPhone: last two agent tools" width="240"> |
 
@@ -131,7 +143,7 @@ Not a physical phone; the iPhone screenshots above are the mobile evidence. File
 **Temporary address (no longer active):** `https://payment-numerical-agent-dimensions.trycloudflare.com/hello.html`
 
 ```
-python -m http.server 8080 --bind 127.0.0.1          (run inside local/)
+py -m http.server 8080 --bind 127.0.0.1          (run inside local/)
 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
 ```
 
@@ -156,7 +168,7 @@ cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
 |---|---|
 | <img src="screens/04-iphone-tunnel-page.webp" alt="iPhone: page served from the laptop" width="300"> | <img src="screens/05-iphone-tunnel-closed.webp" alt="iPhone: Cloudflare Error 1033" width="300"> |
 
-The phone was on the mobile network, not on the laptop's Wi-Fi, so the page really was reached from outside.
+The phone was on the mobile network, not on the laptop's Wi-Fi, so the page really was reached from outside. Safari shortens the address in the first picture to `.trycloudflare.com`; the full hostname appears in the second.
 
 ### Desktop captures
 
@@ -184,9 +196,27 @@ The tunnel works because `cloudflared` on the laptop opens an outbound connectio
 
 - **Only one folder was exposed.** The server was started inside `local/`, which holds one file, and listened on `127.0.0.1` only. Requests for other files (`CLAUDE.md`, `.git/config`, `..` paths) returned 404, and 400 or 404 through the tunnel.
 - **A tunnel opens a door without changing the router.** No inbound port or firewall rule was needed. That is convenient and also a risk: whoever has the address can reach the service.
-- **Never expose** the whole project or user folder, credentials and tokens, `.env` files, personal documents, or local tools such as an MCP server, which can act on the computer.
 - **A Quick Tunnel is for demonstrations.** It has no login and no uptime guarantee, and HTTPS ends at Cloudflare, so Cloudflare can read the traffic. A real service needs a named tunnel with access control, or proper hosting.
 - **The clock shows the visitor's time,** not the laptop's: JavaScript runs in the visitor's browser. The server only sends the file.
 - **Compared with Pages and Workers,** which keep running with the laptop off, the tunnelled page existed only while the laptop, the server and the tunnel were all running.
 
-See [PRD.md](PRD.md) for the project plan. Full documentation is written in stage B5.
+## What must never be exposed, and why
+
+| Never expose | Why |
+|---|---|
+| The whole project or user folder | A web server hands out any file under its folder, including `.git` (the full history) |
+| Passwords, API keys, tokens, `.env` files | Whoever copies them can act as the owner; deleting the file later does not undo it, so they must be revoked |
+| Personal documents and identifiers | A downloaded copy cannot be taken back |
+| Local tools such as an MCP server or admin panel | They can run actions on the computer and often assume that only the local user can reach them |
+
+## Issue encountered and solution
+
+**Problem (B4).** `cloudflared` reported a registered connection and printed a public address, but the address could not be opened: the hostname did not exist in DNS.
+
+**Diagnosis.** The request failed with "could not resolve host". Two public DNS services returned `NXDOMAIN` for the name while other Cloudflare names resolved, and the local server answered normally on `127.0.0.1`. So the fault was not in the page, the server or this computer's DNS cache, but in the publication of the tunnel's DNS record.
+
+**Solution.** A second tunnel behaved the same way. When checked again at 19:19, both earlier names did resolve, which showed that the records were delayed rather than missing. The third tunnel was therefore left open instead of restarted, and its name resolved after about 16 minutes. The cause of the delay is not known.
+
+**Lesson.** "The tunnel is connected" and "the address is reachable" are different checks; only a request from outside proves the second. Other issues met during the project are listed in [ai-usage.md](ai-usage.md).
+
+See [PRD.md](PRD.md) for the project plan.

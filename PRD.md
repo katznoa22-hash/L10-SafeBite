@@ -49,9 +49,9 @@ a private repository and the initial commit.
 - Responsive, mobile-first design.
 - Deployed to Cloudflare Pages (`pages.dev`).
 
-**Design (implemented locally):** brand SafeBite; headline "טעם איטלקי, בחירה חכמה"; warm cream background with olive, burgundy and gold; system serif and sans fonts; olive-branch SVG ornaments in the logo and section headings; a large landscape hero photo fading into the background; embedded Unsplash photos with one crop and colour treatment; SVG icons for the tools, the agent goals and the walnut on the buttons; scroll reveal that respects reduced motion.
+**Design:** brand SafeBite; headline "טעם איטלקי, בחירה חכמה"; warm cream background with olive, burgundy and gold; system serif and sans fonts; olive-branch SVG ornaments in the logo and section headings; a large landscape hero photo fading into the background; embedded Unsplash photos with one crop and colour treatment; SVG icons for the tools, the agent goals and the walnut on the buttons; scroll reveal that respects reduced motion.
 
-Sections: hero, menu (three dish cards with 4:3 photos and disabled "יש בזה אגוזים?" buttons), "הסוכן שלי – SafeBite" (student line, description linking data management, automation and data-driven decisions to Technology Management, and three tool cards with SVG icons, each marked as a future capability: ingredient information database, smart allergen identification, personal recommendations subject to staff verification), disclaimer footer. Only the first name נועה appears on the site.
+Sections: hero, menu (three dish cards with 4:3 photos and "יש בזה אגוזים?" buttons, disabled until B3), "הסוכן שלי – SafeBite" (student line, description linking data management, automation and data-driven decisions to Technology Management, and three tool cards with SVG icons, each marked as a future capability: ingredient information database, smart allergen identification, personal recommendations subject to staff verification), disclaimer footer. Only the first name נועה appears on the site.
 
 **Build order:** first built and reviewed locally; deployment only after the student's explicit approval.
 
@@ -113,6 +113,8 @@ Analysis: exposure lasted only while the tunnel process ran, and was limited to 
 | 03 | Working button and its response | Automatic where possible |
 | 04 | Local page accessed through the tunnel | Automatic where possible |
 | 05 | Page unavailable after tunnel shutdown | Automatic where possible |
+
+**Status (2026-12-23):** quality review completed. Still open before submission: giving the lecturer access to the repository (it is private) and the personal submission PDF.
 
 ## 4. Project rules
 - Free services only.
