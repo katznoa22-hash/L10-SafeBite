@@ -51,7 +51,7 @@ a private repository and the initial commit.
 
 **Design (implemented locally):** brand SafeBite; headline "טעם איטלקי, בחירה חכמה"; warm cream background with olive, burgundy and gold; system serif and sans fonts; olive-branch SVG ornaments in the logo and section headings; a large landscape hero photo fading into the background; embedded Unsplash photos with one crop and colour treatment; SVG icons for the tools, the agent goals and the walnut on the buttons; scroll reveal that respects reduced motion.
 
-Sections: hero, menu (three dish cards with 4:3 photos and disabled "יש בזה אגוזים?" buttons), "הסוכן שלי" (three goals tied to Technology Management: processes and data, risk, user experience), three future tools (ingredient database, allergen identification, personal recommendations), disclaimer footer. Only the first name נועה appears on the site.
+Sections: hero, menu (three dish cards with 4:3 photos and disabled "יש בזה אגוזים?" buttons), "הסוכן שלי – SafeBite" (student line, description linking data management, automation and data-driven decisions to Technology Management, and three tool cards with SVG icons, each marked as a future capability: ingredient information database, smart allergen identification, personal recommendations subject to staff verification), disclaimer footer. Only the first name נועה appears on the site.
 
 **Build order:** first built and reviewed locally; deployment only after the student's explicit approval.
 

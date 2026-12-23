@@ -103,22 +103,20 @@ section{padding:5rem 0}
 .agent h2{color:var(--gold-light)}
 .agent .branch{color:var(--gold-light)}
 .badge{display:inline-block;margin:1rem 0 1.5rem;padding:.4rem 1.3rem;border:1px solid var(--gold);border-radius:999px;font-weight:600}
-.agent .lead{max-width:40rem;margin:0 auto 1rem;font-size:1.2rem}
-.bridge{max-width:40rem;margin:0 auto 2.75rem;color:#ddd5bd}
-.goals{display:grid;gap:1.25rem;list-style:none}
-.goals li{border:1px solid rgba(226,201,138,.4);border-radius:var(--radius);padding:1.6rem 1.25rem;background:rgba(255,250,240,.05)}
-.goal-icon{width:68px;height:68px;margin:0 auto .9rem;color:var(--gold-light)}
-.tag{font-size:.82rem;letter-spacing:.05em;color:#cfd6ad;font-weight:600}
-.goals h3{color:var(--gold-light);font-size:1.45rem;margin:.15rem 0 .4rem}
+.agent .lead{max-width:42rem;margin:0 auto 2.5rem;font-size:1.2rem}
+.tools-title{font-size:clamp(1.6rem,4.5vw,2.2rem);color:var(--gold-light);margin:0 0 1.75rem;padding-top:2rem;border-top:1px solid rgba(226,201,138,.4)}
 
 /* Tools */
 .tools-grid{display:grid;gap:1.5rem;list-style:none}
 .tool{background:var(--card);border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;border:1px solid rgba(184,147,63,.3);box-shadow:var(--shadow)}
-.tool svg{width:84px;height:84px;margin:0 auto 1.1rem}
-.tool h3{font-size:1.45rem;color:var(--burgundy);margin-bottom:.5rem}
+.tool svg{display:block;width:84px;height:84px;margin:0 auto 1.1rem}
+.tool h4{font-family:var(--serif);line-height:1.2;font-size:1.45rem;color:var(--burgundy);margin-bottom:.5rem}
 .tool p{color:var(--muted)}
+.tool .future{display:block;width:fit-content;margin:0 auto .6rem;padding:.1rem .8rem;border:1px solid var(--gold);border-radius:999px;font-size:.82rem;font-weight:600;color:var(--gold-ink)}
 
 footer{background:#2a2118;color:#eadfc8;text-align:center;padding:2.75rem 0;font-size:.95rem}
+.nowrap{white-space:nowrap}
+@media (max-width:480px){.agent .title .branch{display:none}}
 @media (max-width:480px){.title .branch{width:40px;height:16px}}
 footer .logo{justify-content:center;color:var(--gold-light);margin-bottom:1rem}
 footer .logo b{color:#f6eedc}
@@ -130,7 +128,6 @@ footer :focus-visible{outline-color:var(--gold-light)}
 @media (min-width:760px){
   .bar{flex-direction:row;justify-content:space-between}
   html{scroll-padding-top:80px}
-  .goals{grid-template-columns:repeat(3,1fr);gap:2rem}
   .menu-grid,.tools-grid{grid-template-columns:repeat(3,1fr)}
   .menu-grid{gap:1.5rem}
 }
@@ -234,26 +231,14 @@ footer :focus-visible{outline-color:var(--gold-light)}
   </section>
 
   <section class="agent" id="agent" aria-labelledby="agent-title">
-    <div class="wrap reveal">
-      <div class="title"><svg class="branch" aria-hidden="true"><use href="#olive"/></svg><h2 id="agent-title">הסוכן שלי</h2><svg class="branch flip" aria-hidden="true"><use href="#olive"/></svg></div>
-      <p class="badge">נועה | ניהול טכנולוגיה</p>
-      <p class="lead">בעתיד אבנה סוכן בינה מלאכותית שיסייע לצוות המסעדה לדעת מה יש בכל מנה, ולאורחים לבחור בביטחון רב יותר. הצוות יישאר האחראי לכל תשובה בנושא אלרגיות.</p>
-      <p class="bridge">מנקודת המבט של ניהול טכנולוגיה, האתגר הוא לא רק לבנות כלי: צריך למפות את תהליך העבודה במטבח, לשמור על איכות הנתונים ולהטמיע את המערכת אצל הצוות.</p>
-      <ul class="goals">
-        <li><svg class="goal-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" stroke-width="1.2"/><path d="M22 19h20v28H22zM28 19v-3h8v3M27 29l2 2 4-4M36 30h2M27 39l2 2 4-4M36 40h2"/></svg><p class="tag">ניהול מידע ותהליכים</p><h3>ניהול רכיבים</h3><p>ריכוז המידע על כל מנה במקום אחד, ועדכון שלו כשמתכון או ספק משתנים.</p></li>
-        <li><svg class="goal-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" stroke-width="1.2"/><path d="M32 15l15 6v11c0 9-6 15-15 19-9-4-15-10-15-19V21zM25 32l5 5 10-10"/></svg><p class="tag">ניהול סיכונים</p><h3>זיהוי אלרגנים</h3><p>סימון רכיבים אלרגניים במנה והתרעה כשחסר מידע.</p></li>
-        <li><svg class="goal-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" stroke-width="1.2"/><circle cx="32" cy="24" r="7"/><path d="M19 47c1-9 6-13 13-13s12 4 13 13M45 17l1.500 3.500L50 22l-3.500 1.500L45 27l-1.500-3.500L40 22l3.500-1.500z"/></svg><p class="tag">חוויית משתמש</p><h3>חוויית לקוח</h3><p>תשובות מהירות וברורות, והצעות למנות שמתאימות להעדפות.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="tools" aria-labelledby="tools-title">
     <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker">מה הסוכן יצטרך</p>
-        <div class="title"><svg class="branch" aria-hidden="true"><use href="#olive"/></svg><h2 id="tools-title">שלושה כלים עתידיים</h2><svg class="branch flip" aria-hidden="true"><use href="#olive"/></svg></div>
+      <div class="reveal">
+        <div class="title"><svg class="branch" aria-hidden="true"><use href="#olive"/></svg><h2 id="agent-title">הסוכן שלי <span class="nowrap">– <bdi>SafeBite</bdi></span></h2><svg class="branch flip" aria-hidden="true"><use href="#olive"/></svg></div>
+        <p class="badge">נועה | ניהול טכנולוגיה</p>
+        <p class="lead">הסוכן החכם שלי יסייע למסעדות לנהל מידע על רכיבי המזון, לזהות אלרגנים ולהתאים מנות לצורכי הלקוחות. הסוכן ישלב בין ניהול מידע, אוטומציה וקבלת החלטות מבוססת נתונים, בהתאם לתחום לימודיי בניהול טכנולוגיה.</p>
+        <h3 class="tools-title" id="tools">שלושת הכלים שהסוכן יצטרך</h3>
       </div>
-      <ul class="tools-grid">
+      <ol class="tools-grid">
         <li class="tool reveal">
           <svg viewBox="0 0 96 96" aria-hidden="true">
             <circle cx="48" cy="48" r="46" fill="#efe4ca"/>
@@ -263,8 +248,9 @@ footer :focus-visible{outline-color:var(--gold-light)}
             </g>
             <path d="M58 74c0-12 7-19 19-20 0 13-7 20-19 20Z" fill="#b8933f"/>
           </svg>
-          <h3>מאגר מידע של רכיבי המנות</h3>
-          <p>רשימת הרכיבים, הספקים ותאריך העדכון של כל מנה.</p>
+          <p class="future">יכולת עתידית</p>
+          <h4>מאגר מידע לניהול רכיבים</h4>
+          <p>יאפשר לסוכן לשלוף מידע על רכיבי המנות ולעדכן אותו בהתאם לשינויים במתכונים ובחומרי הגלם.</p>
         </li>
         <li class="tool reveal">
           <svg viewBox="0 0 96 96" aria-hidden="true">
@@ -274,8 +260,9 @@ footer :focus-visible{outline-color:var(--gold-light)}
             <path d="M54 53l9 9" stroke="#56602f" stroke-width="4.5" stroke-linecap="round"/>
             <circle cx="46" cy="45" r="4" fill="#b8933f"/>
           </svg>
-          <h3>כלי לזיהוי אלרגנים</h3>
-          <p>בדיקת רכיבי המנה מול רשימת אלרגנים, עם סימון ברור.</p>
+          <p class="future">יכולת עתידית</p>
+          <h4>כלי חכם לזיהוי אלרגנים</h4>
+          <p>יאפשר לסוכן להשוות בין רכיבי המנה לרשימת אלרגנים, לזהות התאמות ולהתריע כאשר חסר מידע.</p>
         </li>
         <li class="tool reveal">
           <svg viewBox="0 0 96 96" aria-hidden="true">
@@ -286,10 +273,11 @@ footer :focus-visible{outline-color:var(--gold-light)}
             <path d="M48 62c-9-5-11-11-7-14 3-2 6 0 7 2 1-2 4-4 7-2 4 3 2 9-7 14Z" fill="#6e1f2f"/>
             <path d="M68 14l3.500 8.500 8.500 3.500-8.500 3.500-3.500 8.500-3.500-8.500-8.500-3.500 8.500-3.500Z" fill="#b8933f"/>
           </svg>
-          <h3>מערכת המלצות אישיות</h3>
-          <p>הצעות למנות לפי טעם אישי והגבלות תזונה שהאורח מוסר.</p>
+          <p class="future">יכולת עתידית</p>
+          <h4>מערכת המלצות אישיות</h4>
+          <p>תאפשר לסוכן לסנן מנות בהתאם להעדפות התזונתיות של הלקוחות ולהציע חלופות מתאימות, בכפוף לאימות צוות המסעדה.</p>
         </li>
-      </ul>
+      </ol>
     </div>
   </section>
 </main>

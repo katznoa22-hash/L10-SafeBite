@@ -17,7 +17,7 @@ Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 
 `site/index.html` is a single self-contained Hebrew RTL page (embedded CSS, JavaScript, SVG and photos; no libraries). To view it, open the file in a browser.
 
-Sections: hero, menu with three fictional dishes, "הסוכן שלי", three future tools, and a disclaimer footer. The nut buttons are disabled until stage B3; the page holds no allergen answers.
+Sections: hero, menu with three fictional dishes, "הסוכן שלי – SafeBite" (description and three future AI tools), and a disclaimer footer. The nut buttons are disabled until stage B3; the page holds no allergen answers.
 
 ### Photo credits
 All photos are illustrative, used under the [Unsplash License](https://unsplash.com/license), and embedded as base64. The licence statement was checked on each photo page on 2026-12-23.
