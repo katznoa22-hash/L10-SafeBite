@@ -88,6 +88,14 @@ Button states: **loading** (spinning walnut, dashed box), **success** (burgundy 
 - **Limits of the demo.** The data is hard-coded, there is no database, no staff verification and no handling of cross-contamination. A real system needs all of these.
 - **Management view.** The free serverless tier removes server maintenance and fits a small restaurant prototype; the real effort would be keeping ingredient data accurate, which is a process and ownership question more than a technical one.
 
+<div dir="rtl" lang="he">
+
+### תובנה אישית
+
+במהלך התרגיל הבנתי את ההבדל בין אתר המאוחסן בענן לבין שרת מקומי המחובר באמצעות מנהרה. הבדיקה שביצעתי מהטלפון באמצעות רשת סלולרית המחישה לי כיצד ניתן לגשת לדף שנמצא במחשב האישי שלי מכל מקום, וכיצד סגירת המנהרה מפסיקה את הגישה החיצונית, גם כשהשרת המקומי ממשיך לפעול.
+
+</div>
+
 ## Screenshots
 
 ### 01: Public website on a real iPhone (primary mobile evidence)
