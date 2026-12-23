@@ -1,0 +1,21 @@
+# Binaries
+cloudflared.exe
+
+# Secrets and local configuration
+.env
+.env.*
+.dev.vars
+credentials
+tokens
+# Extra safety: the same names with a file extension
+credentials.*
+tokens.*
+
+# Logs, dependencies, build state
+*.log
+node_modules/
+.wrangler/
+
+# Personal material
+personal/
+*.pdf

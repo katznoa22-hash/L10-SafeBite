@@ -1,0 +1,107 @@
+# L10-SafeBite: Product Requirements Document
+
+| | |
+|---|---|
+| Course assignment | Lesson 10, Full Stack with Cloudflare (individual) |
+| Student | Noa Katz |
+| Field of study | Technology Management |
+| Repository | `katznoa22-hash/L10-SafeBite` (private during development) |
+
+## 1. Overview
+
+SafeBite is a small full-stack demo around a future AI agent for intelligent
+restaurant management and allergen identification. It consists of a Hebrew RTL
+website, a serverless API that answers whether a dish contains nuts, and a
+temporary tunnel demonstration.
+
+All restaurant data is fictional. The demo must not be used for real allergy
+decisions.
+
+## 2. Repository structure
+
+```
+site/index.html     Website (B1, B3)
+worker/worker.js    Cloudflare Worker API (B2)
+local/hello.html    Tunnel demo page (B4)
+screens/            Submission screenshots (B5)
+diagram.md          Mermaid architecture diagram (B3)
+README.md           Submission document (B5)
+PRD.md              This plan
+ai-usage.md         AI usage record
+CLAUDE.md           Working instructions for the AI assistant
+.gitignore          Excluded files
+```
+
+## 3. Stages
+
+### B0: Project initialization
+Verify tools and GitHub account, create the structure, `.gitignore`, this plan,
+a private repository and the initial commit.
+
+### B1: Personal agent card
+- Single-page website in Hebrew, RTL.
+- Title: "הסוכן שלי".
+- Student nickname: נועה.
+- Field: ניהול טכנולוגיה.
+- Describes a future AI agent for intelligent restaurant management and allergen identification.
+- Presents exactly three tools the agent will need.
+- Embedded CSS and JavaScript; no external libraries.
+- Responsive, mobile-first design.
+- Deployed to Cloudflare Pages (`pages.dev`).
+
+**Done when:** the public `pages.dev` URL loads correctly on desktop and mobile.
+
+### B2: Cloudflare Worker
+- File: `worker/worker.js`.
+- Three fictional Italian restaurant dishes.
+- Endpoints `?dish=1`, `?dish=2`, `?dish=3`.
+- JSON response with the dish name, a `nuts` boolean and a short Hebrew answer.
+- Unknown dishes return a Hebrew error.
+- Header `Access-Control-Allow-Origin: *`.
+- Deployed to `workers.dev`.
+
+**Done when:** all three endpoints and an unknown dish return the expected JSON from the public URL.
+
+### B3: Full stack integration
+- The website displays the same three dishes.
+- Each dish has a button labeled exactly "יש בזה אגוזים?".
+- Each button performs a real `fetch` request to its Worker endpoint.
+- The returned answer is shown next to the dish.
+- `diagram.md` contains a Mermaid diagram of the architecture.
+
+**Done when:** all three buttons work on the deployed website.
+
+### B4: Cloudflare Tunnel
+- `local/hello.html` contains "You are now inside my laptop" and a live JavaScript clock.
+- A local server runs on port 8080 and serves **only** the `local/` folder.
+- The folder is exposed through a temporary Cloudflare Tunnel.
+- Accessibility is verified, then the tunnel is shut down and unavailability is verified.
+
+**Done when:** the page was reachable through the tunnel address and is unreachable after shutdown.
+
+### B5: Documentation and submission
+- `README.md` with both active public URLs.
+- Technical explanations, analysis and insights.
+- Tunnel address and time of the demonstration.
+- One genuine issue encountered and its solution.
+- What must never be exposed, and why.
+- Accurate `ai-usage.md`.
+- Five genuine screenshots in `screens/`:
+
+| # | Content | Capture method |
+|---|---|---|
+| 01 | Public website on a real phone | Manual, by the student |
+| 02 | Worker JSON response | Automatic where possible |
+| 03 | Working button and its response | Automatic where possible |
+| 04 | Local page accessed through the tunnel | Automatic where possible |
+| 05 | Page unavailable after tunnel shutdown | Automatic where possible |
+
+## 4. Project rules
+- Free services only.
+- Never fabricate screenshots or results.
+- Never commit secrets or `cloudflared.exe`.
+- Never close unrelated applications.
+- Never expose the entire project directory.
+- Capture genuine screenshots automatically wherever technically possible.
+- Keep the repository private during development.
+- Commit and push after every completed stage.
