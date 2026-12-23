@@ -4,7 +4,7 @@ Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 
 - **Student:** Noa
 - **Field of study:** Technology Management
-- **Status:** B1 website built locally, awaiting design approval. Nothing is deployed yet.
+- **Status:** B1 website built locally and design approved (2026-12-23). Nothing is deployed yet.
 
 ## Public URLs
 
