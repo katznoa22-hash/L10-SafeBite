@@ -78,7 +78,35 @@ Button states: **loading** (spinning walnut, dashed box), **success** (burgundy 
 
 ## Screenshots
 
-All captured automatically on 2026-12-23 from the public URLs, using Microsoft Edge with a temporary empty profile. The website images come from headless Edge with real mouse events and network requests.
+### 01: Public website on a real iPhone (primary mobile evidence)
+
+Taken by the student on a physical iPhone from https://l10-safebite.pages.dev. The files are unedited copies of the images as shared with the AI assistant (WebP).
+
+#### The three dish responses
+
+| Dish | Response shown on the phone | `nuts` |
+|---|---|---|
+| פסטה פסטו | כן, יש במנה אגוזים. | `true` |
+| פיצה מרגריטה | לא, אין במנה אגוזים. | `false` |
+| עוגת שוקולד ואגוזים | כן, יש בעוגה אגוזים. | `true` |
+
+| Pesto pasta: contains nuts | Margherita pizza: no nuts | Chocolate walnut cake: contains nuts |
+|---|---|---|
+| <img src="screens/01-iphone-2-pasta-answer.webp" alt="iPhone: pesto pasta answer" width="240"> | <img src="screens/01-iphone-3-pizza-answer.webp" alt="iPhone: Margherita pizza answer" width="240"> | <img src="screens/01-iphone-4-cake-answer.webp" alt="iPhone: chocolate walnut cake answer" width="240"> |
+
+#### The rest of the page
+
+| Home | The agent |
+|---|---|
+| <img src="screens/01-iphone-1-home.webp" alt="iPhone: home screen" width="240"> | <img src="screens/01-iphone-5-agent-section.webp" alt="iPhone: agent description" width="240"> |
+
+| Tools: ingredient database | Tools: personal recommendations |
+|---|---|
+| <img src="screens/01-iphone-6-tools-ingredients.webp" alt="iPhone: first two agent tools" width="240"> | <img src="screens/01-iphone-7-tools-recommendations.webp" alt="iPhone: last two agent tools" width="240"> |
+
+## Automated captures
+
+Captured automatically on 2026-12-23 from the public URLs, using Microsoft Edge with a temporary empty profile. The website images come from headless Edge with real mouse events and network requests.
 
 ### Worker JSON response
 ![Worker JSON response in the browser, with the address bar](screens/02-worker-json.png)
@@ -93,11 +121,10 @@ All captured automatically on 2026-12-23 from the public URLs, using Microsoft E
 ### Public website on desktop (1366 × 850)
 ![Desktop view](screens/00-website-desktop.png)
 
-### Mobile browser **emulation** (390 × 844), not a physical phone
-<img src="screens/00-website-mobile-emulation.png" alt="Mobile emulation, top of page" width="300"> <img src="screens/00-website-mobile-emulation-answer.png" alt="Mobile emulation, pizza answer" width="300">
+### Supplementary: mobile browser **emulation** (390 × 844)
+Not a physical phone; the iPhone screenshots above are the mobile evidence. Files: [top of page](screens/00-website-mobile-emulation.png), [pizza answer](screens/00-website-mobile-emulation-answer.png).
 
 ### Still required
-- **01:** the public website on a real phone (taken by the student).
 - **04 and 05:** the tunnel demonstration (stage B4).
 
 See [PRD.md](PRD.md) for the project plan. Full documentation is written in stage B5.
