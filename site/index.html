@@ -94,9 +94,19 @@ section{padding:5rem 0}
 .dish p.desc{color:var(--muted);flex:1;margin-bottom:1.4rem}
 .ask{display:flex;align-items:center;justify-content:center;gap:.6rem;font:inherit;font-weight:700;width:100%;padding:.75rem 1rem;border-radius:999px;border:2px solid var(--burgundy);background:transparent;color:var(--burgundy);cursor:pointer}
 .ask svg{width:26px;height:26px;flex:none}
-.ask:disabled{cursor:not-allowed}
-.soon{font-size:.85rem;color:var(--muted);margin-top:.5rem}
-.answer:not(:empty){margin-top:.8rem;font-weight:700}
+.ask{cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.ask:not(:disabled):hover{background:var(--burgundy);color:#fff8ea}
+.ask:not(:disabled):active{transform:scale(.98)}
+.ask:disabled{cursor:not-allowed;opacity:.6}
+.ask[aria-busy="true"]{cursor:progress;background:rgba(110,31,47,.08);color:var(--burgundy)}
+.ask[aria-busy="true"] svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.answer:not(:empty){margin-top:.9rem;padding:.75rem 1rem;border-radius:14px;border:1px solid;font-weight:700;animation:pop .35s ease}
+.answer[data-state="loading"]{border-color:var(--gold);border-style:dashed;color:var(--gold-ink);font-weight:600}
+.answer[data-state="nuts"]{border-color:var(--burgundy);background:#f7e6e4;color:var(--burgundy)}
+.answer[data-state="clear"]{border-color:var(--olive);background:#eceed9;color:var(--olive-deep)}
+.answer[data-state="error"]{border-color:#8a5300;background:#fdf0d5;color:#6b4000}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
 
 /* Agent */
 .agent{background:linear-gradient(160deg,var(--olive-deep),#454f25);color:#f6eedc;text-align:center}
@@ -137,7 +147,7 @@ footer :focus-visible{outline-color:var(--gold-light)}
 .js .dish.reveal.in:hover{transform:translateY(-6px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  *{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
 }
 </style>
@@ -202,8 +212,7 @@ footer :focus-visible{outline-color:var(--gold-light)}
             <h3>פסטה פסטו</h3><div class="rule"></div>
             <p class="desc">ירוקה, ריחנית ומלאת בזיליקום. טעם של קיץ איטלקי בכל ביס.</p>
             <button class="ask" type="button" disabled><svg aria-hidden="true"><use href="#walnut"/></svg><span>יש בזה אגוזים?</span></button>
-            <p class="soon">התשובות יחוברו בקרוב</p>
-            <p class="answer" aria-live="polite"></p>
+            <p class="answer" role="status"></p>
           </div>
         </article>
         <article class="dish reveal" data-dish="2">
@@ -212,8 +221,7 @@ footer :focus-visible{outline-color:var(--gold-light)}
             <h3>פיצה מרגריטה</h3><div class="rule"></div>
             <p class="desc">שוליים אווריריים ופריכים, עגבניות, מוצרלה נמסה ועלי בזיליקום. הקלאסיקה של נאפולי.</p>
             <button class="ask" type="button" disabled><svg aria-hidden="true"><use href="#walnut"/></svg><span>יש בזה אגוזים?</span></button>
-            <p class="soon">התשובות יחוברו בקרוב</p>
-            <p class="answer" aria-live="polite"></p>
+            <p class="answer" role="status"></p>
           </div>
         </article>
         <article class="dish reveal" data-dish="3">
@@ -222,8 +230,7 @@ footer :focus-visible{outline-color:var(--gold-light)}
             <h3>עוגת שוקולד ואגוזים</h3><div class="rule"></div>
             <p class="desc">שוקולד עמוק ומרקם עשיר. הסיום המתוק שמצדיק להשאיר מקום.</p>
             <button class="ask" type="button" disabled><svg aria-hidden="true"><use href="#walnut"/></svg><span>יש בזה אגוזים?</span></button>
-            <p class="soon">התשובות יחוברו בקרוב</p>
-            <p class="answer" aria-live="polite"></p>
+            <p class="answer" role="status"></p>
           </div>
         </article>
       </div>
@@ -308,6 +315,51 @@ footer :focus-visible{outline-color:var(--gold-light)}
     });
   }, { rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(function (el) { seen.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  var API = 'https://l10-safebite-api.safebite-demo.workers.dev/';
+  var ERROR_TEXT = 'לא הצלחנו לבדוק כרגע. נסו שוב בעוד רגע, או פנו לצוות.';
+
+  document.querySelectorAll('.dish').forEach(function (dish) {
+    var button = dish.querySelector('.ask');
+    var answer = dish.querySelector('.answer');
+    var name = dish.querySelector('h3').textContent;
+
+    function show(state, text) {
+      answer.dataset.state = state;
+      answer.textContent = text;
+    }
+
+    button.addEventListener('click', function () {
+      if (button.getAttribute('aria-busy') === 'true') return;
+      button.setAttribute('aria-busy', 'true');
+      show('loading', 'בודקים את המרכיבים…');
+
+      var abort = new AbortController();
+      var timer = setTimeout(function () { abort.abort(); }, 8000);
+
+      fetch(API + '?dish=' + dish.dataset.dish, { signal: abort.signal })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          // Never show an answer that is malformed or belongs to another dish.
+          if (data.dish !== name || typeof data.nuts !== 'boolean' || typeof data.answer !== 'string') {
+            throw new Error('Unexpected response');
+          }
+          show(data.nuts ? 'nuts' : 'clear', data.answer);
+        })
+        .catch(function () { show('error', ERROR_TEXT); })
+        .finally(function () {
+          clearTimeout(timer);
+          button.removeAttribute('aria-busy');
+        });
+    });
+    button.disabled = false;
+  });
 })();
 </script>
 </body>

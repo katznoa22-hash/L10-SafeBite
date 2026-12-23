@@ -70,6 +70,8 @@ Sections: hero, menu (three dish cards with 4:3 photos and disabled "יש בזה
 
 **Done when:** all three endpoints and an unknown dish return the expected JSON from the public URL.
 
+**Result (2026-12-23):** done. https://l10-safebite-api.safebite-demo.workers.dev passed the three dishes and eight invalid inputs. The account subdomain `safebite-demo` was chosen to contain no personal details.
+
 ### B3: Full stack integration
 - The website displays the same three dishes.
 - Each dish has a button labeled exactly "יש בזה אגוזים?".
@@ -78,6 +80,10 @@ Sections: hero, menu (three dish cards with 4:3 photos and disabled "יש בזה
 - `diagram.md` contains a Mermaid diagram of the architecture.
 
 **Done when:** all three buttons work on the deployed website.
+
+**Result (2026-12-23):** done. All three buttons were clicked on the public site; each made a cross-origin `GET` that returned 200 with `Access-Control-Allow-Origin: *`, with no console errors. Error state checked by blocking the API in the test browser.
+
+Analysis: the page treats any failed or mismatched response as an error, so a failure can never read as "no nuts". Insight: the integration is simple technically; keeping dish data identical and accurate is the harder, organisational part.
 
 ### B4: Cloudflare Tunnel
 - `local/hello.html` contains "You are now inside my laptop" and a live JavaScript clock.
