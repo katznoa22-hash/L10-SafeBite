@@ -49,7 +49,13 @@ a private repository and the initial commit.
 - Responsive, mobile-first design.
 - Deployed to Cloudflare Pages (`pages.dev`).
 
-**Done when:** the public `pages.dev` URL loads correctly on desktop and mobile.
+**Design (implemented locally):** brand SafeBite; headline "טעם איטלקי, בחירה חכמה"; warm cream background with olive, burgundy and gold; system serif and sans fonts; SVG logo and tool icons; embedded CC0 photos; scroll reveal that respects reduced motion.
+
+Sections: hero, menu (three dish cards with disabled "יש בזה אגוזים?" buttons), "הסוכן שלי", three future tools (ingredient database, allergen identification, personal recommendations), disclaimer footer. Only the first name נועה appears on the site.
+
+**Build order:** first built and reviewed locally; deployment only after the student's explicit approval.
+
+**Done when:** the design is approved, and the public `pages.dev` URL loads correctly on desktop and mobile.
 
 ### B2: Cloudflare Worker
 - File: `worker/worker.js`.
