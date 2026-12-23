@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Course assignment | Lesson 10, Full Stack with Cloudflare (individual) |
-| Student | Noa Katz |
+| Student | Noa |
 | Field of study | Technology Management |
-| Repository | `katznoa22-hash/L10-SafeBite` (private during development) |
+| Repository | `L10-SafeBite` (private during development) |
 
 ## 1. Overview
 
@@ -49,9 +49,9 @@ a private repository and the initial commit.
 - Responsive, mobile-first design.
 - Deployed to Cloudflare Pages (`pages.dev`).
 
-**Design (implemented locally):** brand SafeBite; headline "טעם איטלקי, בחירה חכמה"; warm cream background with olive, burgundy and gold; system serif and sans fonts; SVG logo and tool icons; embedded CC0 photos; scroll reveal that respects reduced motion.
+**Design (implemented locally):** brand SafeBite; headline "טעם איטלקי, בחירה חכמה"; warm cream background with olive, burgundy and gold; system serif and sans fonts; olive-branch SVG ornaments in the logo and section headings; a large landscape hero photo fading into the background; embedded Unsplash photos with one crop and colour treatment; SVG icons for the tools, the agent goals and the walnut on the buttons; scroll reveal that respects reduced motion.
 
-Sections: hero, menu (three dish cards with disabled "יש בזה אגוזים?" buttons), "הסוכן שלי", three future tools (ingredient database, allergen identification, personal recommendations), disclaimer footer. Only the first name נועה appears on the site.
+Sections: hero, menu (three dish cards with 4:3 photos and disabled "יש בזה אגוזים?" buttons), "הסוכן שלי" (three goals tied to Technology Management: processes and data, risk, user experience), three future tools (ingredient database, allergen identification, personal recommendations), disclaimer footer. Only the first name נועה appears on the site.
 
 **Build order:** first built and reviewed locally; deployment only after the student's explicit approval.
 

@@ -2,7 +2,7 @@
 
 Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 
-- **Student:** Noa Katz
+- **Student:** Noa
 - **Field of study:** Technology Management
 - **Status:** B1 website built locally, awaiting design approval. Nothing is deployed yet.
 
@@ -20,15 +20,13 @@ Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 Sections: hero, menu with three fictional dishes, "הסוכן שלי", three future tools, and a disclaimer footer. The nut buttons are disabled until stage B3; the page holds no allergen answers.
 
 ### Photo credits
-All photos are illustrative, listed as CC0 and embedded as base64. Licence data comes from Openverse.
+All photos are illustrative, used under the [Unsplash License](https://unsplash.com/license), and embedded as base64. The licence statement was checked on each photo page on 2026-12-23.
 
-| Use | Source | Licence checked on source page |
-|---|---|---|
-| Hero | https://www.rawpixel.com/image/5916890/free-pasta-image-public-domain-food-cc0-photo | No (site blocks automated requests) |
-| Pesto pasta | https://www.rawpixel.com/image/5912505/free-pasta-image-public-domain-food-cc0-photo | No (site blocks automated requests) |
-| Margherita pizza | https://www.flickr.com/photos/7633518@N08/54259518354 (sarahstierch) | Yes |
-| Chocolate and walnut dessert | https://www.rawpixel.com/image/3294246/free-photo-image-baking-paper-bake-baked | No (site blocks automated requests) |
-
-The dessert photo shows a walnut brownie, used to illustrate the chocolate and walnut cake.
+| Use | Source |
+|---|---|
+| Hero | https://unsplash.com/photos/29aTVHQMNpw |
+| Pesto pasta | https://unsplash.com/photos/n56ZKeW9bVM |
+| Margherita pizza | https://unsplash.com/photos/x00CzBt4Dfk |
+| Chocolate walnut cake | https://unsplash.com/photos/YsgHMllRWxc |
 
 See [PRD.md](PRD.md) for the project plan. Full documentation is written in stage B5.

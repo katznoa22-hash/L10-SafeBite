@@ -1,7 +1,7 @@
 # L10-SafeBite: Working Instructions
 
 Individual university assignment (Lesson 10, Full Stack with Cloudflare).
-Student: Noa Katz, Technology Management. The full plan is in `PRD.md`.
+Student: Noa, Technology Management. The full plan is in `PRD.md`.
 
 ## Languages
 - Talk to the student in Hebrew.
@@ -9,6 +9,7 @@ Student: Noa Katz, Technology Management. The full plan is in `PRD.md`.
 - Build the website in Hebrew, RTL.
 
 ## Rules
+- Refer to the student only as נועה or Noa; never write the surname in the project.
 - Follow the instructor's requirements exactly.
 - This is an independent project. Never modify, delete or reuse the previous CareerAI repository or its deployment.
 - Use free services only.
