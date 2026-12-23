@@ -57,6 +57,8 @@ Sections: hero, menu (three dish cards with 4:3 photos and disabled "יש בזה
 
 **Done when:** the design is approved, and the public `pages.dev` URL loads correctly on desktop and mobile.
 
+**Deployment (2026-12-23):** https://l10-safebite.pages.dev. The live page is byte-identical to `site/index.html`. A check on a real phone is still pending (screenshot 01, stage B5).
+
 ### B2: Cloudflare Worker
 - File: `worker/worker.js`.
 - Three fictional Italian restaurant dishes.

@@ -4,13 +4,13 @@ Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 
 - **Student:** Noa
 - **Field of study:** Technology Management
-- **Status:** B1 website built locally and design approved (2026-12-23). Nothing is deployed yet.
+- **Status:** B1 done: the website is deployed to Cloudflare Pages (2026-12-23). B2: the Worker is written and tested locally, not deployed yet.
 
 ## Public URLs
 
 | Component | URL |
 |---|---|
-| Website (Cloudflare Pages) | Not deployed yet |
+| Website (Cloudflare Pages) | https://l10-safebite.pages.dev |
 | API (Cloudflare Worker) | Not deployed yet |
 
 ## Website (B1)
@@ -28,5 +28,11 @@ All photos are illustrative, used under the [Unsplash License](https://unsplash.
 | Pesto pasta | https://unsplash.com/photos/n56ZKeW9bVM |
 | Margherita pizza | https://unsplash.com/photos/x00CzBt4Dfk |
 | Chocolate walnut cake | https://unsplash.com/photos/YsgHMllRWxc |
+
+Deployment (only the `site/` folder is uploaded):
+
+```
+npx wrangler@4 pages deploy site --project-name l10-safebite --branch main
+```
 
 See [PRD.md](PRD.md) for the project plan. Full documentation is written in stage B5.
