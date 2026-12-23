@@ -93,6 +93,10 @@ Analysis: the page treats any failed or mismatched response as an error, so a fa
 
 **Done when:** the page was reachable through the tunnel address and is unreachable after shutdown.
 
+**Result (2026-12-23):** done. Reached from a desktop browser and from an iPhone over 4G; after the tunnel was stopped at 19:41:01 the address returned Error 1033 while localhost still answered; the server was then stopped.
+
+Analysis: exposure lasted only while the tunnel process ran, and was limited to one folder. Insight: a temporary tunnel is quick for showing work, but it is not hosting; it depends on the laptop and offers no access control.
+
 ### B5: Documentation and submission
 - `README.md` with both active public URLs.
 - Technical explanations, analysis and insights.

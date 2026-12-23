@@ -4,7 +4,7 @@ Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 
 - **Student:** Noa
 - **Field of study:** Technology Management
-- **Status:** B1, B2 and B3 done (2026-12-23). B4 (tunnel) and B5 (submission) are not started.
+- **Status:** B1 to B4 done (2026-12-23). B5 (submission) is not started.
 
 ## Public URLs
 
@@ -124,7 +124,69 @@ Captured automatically on 2026-12-23 from the public URLs, using Microsoft Edge 
 ### Supplementary: mobile browser **emulation** (390 × 844)
 Not a physical phone; the iPhone screenshots above are the mobile evidence. Files: [top of page](screens/00-website-mobile-emulation.png), [pizza answer](screens/00-website-mobile-emulation-answer.png).
 
-### Still required
-- **04 and 05:** the tunnel demonstration (stage B4).
+## Cloudflare Tunnel demonstration (B4)
+
+[local/hello.html](local/hello.html) shows "You are now inside my laptop" and a live JavaScript clock. It was served from the laptop and opened from the internet through a temporary Cloudflare Quick Tunnel. **The tunnel and the local server are now closed.**
+
+**Temporary address (no longer active):** `https://payment-numerical-agent-dimensions.trycloudflare.com/hello.html`
+
+```
+python -m http.server 8080 --bind 127.0.0.1          (run inside local/)
+cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080
+```
+
+### Timeline (2026-12-23, Israel time, UTC+2)
+
+| Time | Event |
+|---|---|
+| 18:57 | Local server running; first tunnel opened |
+| 19:02 | Second tunnel opened (the first hostname did not resolve) |
+| 19:13:42 | Third tunnel opened (the one used) |
+| 19:30:04 | First successful request through the public address |
+| 19:30:57 | Desktop screenshot through the tunnel |
+| 19:39 | iPhone screenshot over 4G |
+| 19:41:01 | Tunnel process stopped |
+| 19:41:09 | Public address returns HTTP 530; localhost returns 200 |
+| 19:44 | iPhone screenshot of Error 1033 over 4G |
+| 19:46 | Local server stopped; nothing listens on port 8080 |
+
+### iPhone over 4G: before and after closing the tunnel
+
+| Tunnel open (19:39) | Tunnel closed (19:44) |
+|---|---|
+| <img src="screens/04-iphone-tunnel-page.webp" alt="iPhone: page served from the laptop" width="300"> | <img src="screens/05-iphone-tunnel-closed.webp" alt="iPhone: Cloudflare Error 1033" width="300"> |
+
+The phone was on the mobile network, not on the laptop's Wi-Fi, so the page really was reached from outside.
+
+### Desktop captures
+
+Through the tunnel:
+
+![Page through the tunnel, with the address bar](screens/04-tunnel-local-page.png)
+
+Public address after shutdown:
+
+![Cloudflare Error 1033 after shutdown](screens/05-tunnel-closed.png)
+
+Localhost at 19:42, tunnel already closed:
+
+![The page on 127.0.0.1 after the tunnel was closed](screens/05-localhost-still-works.png)
+
+### Why Error 1033 is expected
+
+The tunnel works because `cloudflared` on the laptop opens an outbound connection to Cloudflare, and Cloudflare forwards visitors' requests over that connection. When the process stopped, Cloudflare still recognised the hostname but had no connected tunnel to forward to. It answered with error 1033 ("Cloudflare Tunnel error", HTTP 530). This is the evidence that the laptop is no longer reachable through that address. A Quick Tunnel address is not reused: a new run gets a new random name.
+
+### Why localhost still worked
+
+`127.0.0.1` is the laptop itself. A browser on the laptop talks to the Python server directly and never passes through Cloudflare. The web server and the tunnel are two separate processes, so stopping the tunnel only removed the outside route. The page stopped working locally only after the server was stopped as well.
+
+### Security, analysis and insights
+
+- **Only one folder was exposed.** The server was started inside `local/`, which holds one file, and listened on `127.0.0.1` only. Requests for other files (`CLAUDE.md`, `.git/config`, `..` paths) returned 404, and 400 or 404 through the tunnel.
+- **A tunnel opens a door without changing the router.** No inbound port or firewall rule was needed. That is convenient and also a risk: whoever has the address can reach the service.
+- **Never expose** the whole project or user folder, credentials and tokens, `.env` files, personal documents, or local tools such as an MCP server, which can act on the computer.
+- **A Quick Tunnel is for demonstrations.** It has no login and no uptime guarantee, and HTTPS ends at Cloudflare, so Cloudflare can read the traffic. A real service needs a named tunnel with access control, or proper hosting.
+- **The clock shows the visitor's time,** not the laptop's: JavaScript runs in the visitor's browser. The server only sends the file.
+- **Compared with Pages and Workers,** which keep running with the laptop off, the tunnelled page existed only while the laptop, the server and the tunnel were all running.
 
 See [PRD.md](PRD.md) for the project plan. Full documentation is written in stage B5.

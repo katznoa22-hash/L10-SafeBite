@@ -12,6 +12,7 @@ This log records only what actually happened.
 | 2026-12-23 | B2 | Claude Code (Claude Sonnet 5.6) | Wrote `worker/worker.js`, checked the account for a `workers.dev` subdomain through the Cloudflare API, registered `safebite-demo`, deployed the Worker and tested it locally and publicly. | Specified the dishes and response rules; approved the deployment and chose the subdomain name. |
 | 2026-12-23 | B3 | Claude Code (Claude Sonnet 5.6) | Added the `fetch` logic and loading, success and error states, redeployed the site, tested it in headless Edge, captured the screenshots, wrote `diagram.md` and the README explanations, analysis and insights. | Specified the integration, test and screenshot requirements. Tested the public site on a physical iPhone. |
 | 2026-12-23 | B3 phone evidence | Claude Code (Claude Sonnet 5.6) | Saved the seven iPhone screenshots unchanged with descriptive names, checked them for embedded metadata, embedded them in the README as the primary mobile evidence and documented the three responses. | Took the seven screenshots on a physical iPhone from the live website. |
+| 2026-12-23 | B4 | Claude Code (Claude Sonnet 5.6) | Wrote `local/hello.html`, ran the local server and the Quick Tunnel, tested access and blocked paths, captured the desktop screenshots, stopped the tunnel and the server, and documented the demonstration. | Set the requirements and security rules; opened the address on an iPhone over 4G and took the before and after screenshots; confirmed when to close. |
 
 ## Issues encountered
 
@@ -20,3 +21,6 @@ This log records only what actually happened.
 - **2026-12-23, B1:** `wrangler pages project create` delegated to Cloudflare Workers, failed with `Missing entry-point` and deployed nothing. The assignment requires Pages, so the project was created once with the `--force` flag named in the error message.
 - **2026-12-23, B2:** the new account had no `workers.dev` subdomain, so the Worker had no address to deploy to (API error 10007). A subdomain is public and could be derived from personal details. Fix: registered the neutral name `safebite-demo` chosen by the student.
 - **2026-12-23, B3:** right after redeploying, the main `pages.dev` address still served the previous version for a short time. Fix: waited and compared the live file with the local one before testing.
+- **2026-12-23, B4:** the hostnames of the first two Quick Tunnels did not resolve in public DNS for several minutes although `cloudflared` reported a registered connection. Both resolved when checked again later (19:19), so the records were delayed; the cause is not known. Fix: kept the third tunnel open and waited about 16 minutes until its name resolved.
+- **2026-12-23, B4:** automated screenshots first came out empty because the browser window opened minimised, and later failed to save because of a variable-name clash in the capture script. Both were fixed and the pictures retaken.
+

@@ -32,3 +32,31 @@ sequenceDiagram
 ```
 
 Pages only serves a static file. The dish data lives in the Worker, so the page itself contains no allergen answers.
+
+## Tunnel demonstration (B4)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant I as iPhone (4G)
+    participant C as Cloudflare edge<br/>*.trycloudflare.com
+    participant T as cloudflared (laptop)
+    participant S as Python server<br/>127.0.0.1:8080, local/ only
+    participant L as Browser on the laptop
+
+    T->>C: Open outbound tunnel connection
+    I->>C: GET /hello.html (HTTPS)
+    C->>T: Forward through the tunnel
+    T->>S: GET /hello.html
+    S-->>T: 200 HTML
+    T-->>C: 200 HTML
+    C-->>I: 200 HTML, the clock runs on the phone
+
+    Note over T: 19:41:01, cloudflared stopped
+    I->>C: GET /hello.html
+    C-->>I: 530, Error 1033 (no connected tunnel)
+    L->>S: GET http://127.0.0.1:8080/hello.html
+    S-->>L: 200 HTML (no Cloudflare involved)
+
+    Note over S: 19:46, server stopped
+```
