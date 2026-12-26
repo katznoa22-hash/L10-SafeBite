@@ -4,7 +4,8 @@ Individual university assignment, Lesson 10: Full Stack with Cloudflare.
 
 - **Student:** Noa
 - **Field of study:** Technology Management
-- **Status:** B1 to B4 done and quality review (B5) completed on 2026-12-23.
+- **Status:** all stages (B1 to B5) completed.
+- **Repository:** public since 2026-12-26: https://github.com/katznoa22-hash/L10-SafeBite
 
 ## Public URLs
 
@@ -70,7 +71,7 @@ npx wrangler@4 deploy worker/worker.js --name l10-safebite-api --compatibility-d
 
 ## How the parts work together (B3)
 
-See the sequence diagram in [diagram.md](diagram.md).
+See [diagram.md](diagram.md) for two sequence diagrams: the website and API, and the tunnel demonstration.
 
 1. Cloudflare Pages serves one static HTML file.
 2. Clicking a button runs `fetch` to the Worker with the dish number.
@@ -223,7 +224,7 @@ The tunnel works because `cloudflared` on the laptop opens an outbound connectio
 
 **Diagnosis.** The request failed with "could not resolve host". Two public DNS services returned `NXDOMAIN` for the name while other Cloudflare names resolved, and the local server answered normally on `127.0.0.1`. So the fault was not in the page, the server or this computer's DNS cache, but in the publication of the tunnel's DNS record.
 
-**Solution.** A second tunnel behaved the same way. When checked again at 19:19, both earlier names did resolve, which showed that the records were delayed rather than missing. The third tunnel was therefore left open instead of restarted, and its name resolved after about 16 minutes. The cause of the delay is not known.
+**Solution.** A second and then a third tunnel behaved the same way at first. When checked again at 19:19, the two earlier names did resolve, which showed that the records were delayed rather than missing. The third tunnel was therefore left open instead of restarted again, and its name resolved about 16 minutes after it was opened. The cause of the delay is not known.
 
 **Lesson.** "The tunnel is connected" and "the address is reachable" are different checks; only a request from outside proves the second. Other issues met during the project are listed in [ai-usage.md](ai-usage.md).
 

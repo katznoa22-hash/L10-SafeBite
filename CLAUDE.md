@@ -18,7 +18,7 @@ Student: Noa, Technology Management. The full plan is in `PRD.md`.
 - Never close unrelated applications.
 - Never expose the entire project directory; the tunnel serves `local/` only.
 - Capture genuine screenshots automatically wherever technically possible.
-- Keep the GitHub repository private during development.
+- Keep the GitHub repository private during development (made public on 2026-12-26 at the student's request).
 - Commit and push after every completed stage.
 - Do one stage at a time and stop for review.
 

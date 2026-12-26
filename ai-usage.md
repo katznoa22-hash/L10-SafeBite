@@ -15,6 +15,7 @@ This log records only what actually happened.
 | 2026-12-23 | B4 | Claude Code (Claude Sonnet 5.6) | Wrote `local/hello.html`, ran the local server and the Quick Tunnel, tested access and blocked paths, captured the desktop screenshots, stopped the tunnel and the server, and documented the demonstration. | Set the requirements and security rules; opened the address on an iPhone over 4G and took the before and after screenshots; confirmed when to close. |
 | 2026-12-23 | B5 quality review | Claude Code (Claude Sonnet 5.6) | Re-tested the public URLs, rendered the Mermaid diagrams, checked links, screenshots, tracked files and Git history, and corrected documentation: added the overview, the issue-and-solution and never-expose sections and fixed inaccurate captions. The explanations and insights in `README.md` and `PRD.md` were drafted by the AI. | Asked for a strict red-team review against the assignment requirements. |
 | 2026-12-23 | B5 personal reflection | Claude Code (Claude Sonnet 5.6) | Added the reflection to `README.md` exactly as provided, with right-to-left formatting. | Provided the Hebrew wording of the personal reflection ("תובנה אישית"). |
+| 2026-12-26 | Final submission | Claude Code (Claude Sonnet 5.6) | Audited the files and Git history for sensitive data, made the repository public, updated the status in the documentation and verified the repository, website and API without signing in. | Requested the final audit and approved publication if it passed. |
 
 ## Issues encountered
 

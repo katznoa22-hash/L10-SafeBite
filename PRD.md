@@ -5,7 +5,7 @@
 | Course assignment | Lesson 10, Full Stack with Cloudflare (individual) |
 | Student | Noa |
 | Field of study | Technology Management |
-| Repository | `L10-SafeBite` (private during development) |
+| Repository | `L10-SafeBite` (private during development, public since 2026-12-26) |
 
 ## 1. Overview
 
@@ -114,7 +114,7 @@ Analysis: exposure lasted only while the tunnel process ran, and was limited to 
 | 04 | Local page accessed through the tunnel | Automatic where possible |
 | 05 | Page unavailable after tunnel shutdown | Automatic where possible |
 
-**Status (2026-12-23):** quality review completed. Still open before submission: giving the lecturer access to the repository (it is private) and the personal submission PDF.
+**Status (2026-12-26):** final audit completed and the repository made public. The personal submission PDF is handled outside the repository.
 
 ## 4. Project rules
 - Free services only.
@@ -123,5 +123,5 @@ Analysis: exposure lasted only while the tunnel process ran, and was limited to 
 - Never close unrelated applications.
 - Never expose the entire project directory.
 - Capture genuine screenshots automatically wherever technically possible.
-- Keep the repository private during development.
+- Keep the repository private during development (published on 2026-12-26 after the final audit).
 - Commit and push after every completed stage.
